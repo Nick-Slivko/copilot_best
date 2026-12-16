@@ -61,7 +61,7 @@ export interface QuestionEvent {
 }
 
 export type AnswerKind = 'say' | 'points' | 'deep' | 'screen'
-export type ScreenTask = 'explain' | 'approach' | 'review'
+export type ScreenTask = 'explain' | 'approach' | 'review' | 'solve_code' | 'solve_task'
 export type AnswerStatus = 'streaming' | 'done' | 'cancelled' | 'error' | 'stale' | 'blocked'
 
 export interface Usage {

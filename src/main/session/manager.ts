@@ -462,7 +462,13 @@ export class SessionManager {
   async screen(image: ChatImage | null, ocrText: string | null, task: ScreenTask, withCode: boolean, codeLang: string): Promise<void> {
     this.cancelPress()
     if (!this.coord) this.start({ mode: 'practice' })
-    const labels: Record<ScreenTask, string> = { explain: t('Объясни условие'), approach: t('Предложи подход'), review: t('Разбери код') }
+    const labels: Record<ScreenTask, string> = {
+      explain: t('Объясни условие'),
+      approach: t('Предложи подход'),
+      review: t('Разбери код'),
+      solve_code: t('Реши этот код с объяснением'),
+      solve_task: t('Реши эту задачу с кодом')
+    }
     const decision = this.coord!.manual('manual', t('[Экран] {v}', { v: labels[task] }))
     if (decision.type !== 'new') return
     this.applyQuestion(decision.question)

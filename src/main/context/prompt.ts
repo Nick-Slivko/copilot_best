@@ -60,7 +60,11 @@ const FORMAT: Record<Exclude<AnswerKind, 'screen'>, string> = {
 const SCREEN_FORMAT: Record<ScreenTask, string> = {
   explain: 'Explain the problem shown: restate it in plain words, list inputs/outputs and constraints, and clarify ambiguous points.',
   approach: 'Propose a solution: problem restatement, constraints, solution idea, time and space complexity, edge cases, and a few test cases.',
-  review: 'Review the code shown: what it does, bugs, complexity, edge cases, and concrete improvements.'
+  review: 'Review the code shown: what it does, bugs, complexity, edge cases, and concrete improvements.',
+  solve_code:
+    'Solve the code shown: explain what it does or what is wrong, walk through the fix or solution step by step, note time and space complexity and edge cases, and provide the complete working code.',
+  solve_task:
+    'Solve the task shown: briefly explain the approach, time and space complexity, and edge cases, and provide the complete working solution code.'
 }
 
 export function detectLang(text: string): Lang {
@@ -148,6 +152,18 @@ export function buildPrompt(p: PromptInput): BuiltPrompt {
 }
 
 function screenFormat(s: NonNullable<PromptInput['screen']>): string {
+  if (s.task === 'solve_code') {
+    const lang = s.withCode
+      ? `Write the final complete, idiomatic ${s.codeLang} code in one fenced block.`
+      : 'Keep the same programming language as the shown code and put the final complete, working code in one fenced block.'
+    return `${SCREEN_FORMAT[s.task]} Use short markdown headings. ${lang}`
+  }
+  if (s.task === 'solve_task') {
+    const lang = s.withCode
+      ? `Finish with complete, idiomatic ${s.codeLang} code in one fenced block.`
+      : `Finish with complete, idiomatic code in one fenced block (use the programming language specified in the task or editor; if none is specified, use ${s.codeLang}).`
+    return `${SCREEN_FORMAT[s.task]} Use short markdown headings. ${lang}`
+  }
   const code = s.withCode
     ? ` Finish with complete, idiomatic ${s.codeLang} code in one fenced block.`
     : ' Do not write full code — algorithm and reasoning only.'

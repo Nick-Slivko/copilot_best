@@ -655,6 +655,8 @@ export const DICT: Record<string, [en: string, uk: string, zh: string]> = {
   'Объясни условие': ['Explain the task', 'Поясни умову', '解释题目'],
   'Предложи подход': ['Suggest an approach', 'Запропонуй підхід', '提出思路'],
   'Разбери код': ['Review the code', 'Розбери код', '分析代码'],
+  'Реши этот код с объяснением': ['Solve this code with explanation', 'Виріши цей код з поясненням', '解答这段代码并附说明'],
+  'Реши эту задачу с кодом': ['Solve this problem with code', 'Виріши цю задачу з кодом', '用代码解答这道题'],
   '[Экран] {v}': ['[Screen] {v}', '[Екран] {v}', '[屏幕] {v}'],
   'Пока нечего отвечать — вопрос не распознан': [
     'Nothing to answer yet — no question recognized',

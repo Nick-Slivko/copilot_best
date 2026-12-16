@@ -106,6 +106,12 @@ export function Picker() {
             <button className="btn primary sm" disabled={busy} onClick={() => void submit('review')}>
               {t('Разбери код')}
             </button>
+            <button className="btn primary sm" disabled={busy} onClick={() => void submit('solve_code')}>
+              {t('Реши этот код с объяснением')}
+            </button>
+            <button className="btn primary sm" disabled={busy} onClick={() => void submit('solve_task')}>
+              {t('Реши эту задачу с кодом')}
+            </button>
           </div>
           <div className="row wrap" style={{ marginTop: 8 }}>
             <label className="row small" style={{ gap: 6 }}>
@@ -150,6 +156,6 @@ function holePath(r: Rect): string {
 }
 
 function barPos(r: Rect): React.CSSProperties {
-  const below = r.y + r.h + 140 < window.innerHeight
-  return { left: Math.min(Math.max(8, r.x), window.innerWidth - 470), top: below ? r.y + r.h + 10 : Math.max(8, r.y - 130) }
+  const below = r.y + r.h + 180 < window.innerHeight
+  return { left: Math.min(Math.max(8, r.x), window.innerWidth - 490), top: below ? r.y + r.h + 10 : Math.max(8, r.y - 170) }
 }

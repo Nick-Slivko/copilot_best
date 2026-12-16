@@ -242,6 +242,36 @@ describe('retrieval + prompt', () => {
     expect(detectLang('Расскажите о себе')).toBe('ru')
     expect(detectLang('Tell me about yourself')).toBe('en')
   })
+
+  it('builds code-including screen prompts for solve_code and solve_task even when withCode is false', () => {
+    const make = (task: 'solve_code' | 'solve_task', withCode: boolean, codeLang = 'TypeScript') =>
+      buildPrompt({
+        question: '[Екран]',
+        kind: 'screen',
+        profile,
+        answerLang: 'uk',
+        transcript: [],
+        earlierQuestions: [],
+        knowledge: [],
+        screen: { task, withCode, codeLang, ocrText: 'function sum(a, b) {}' }
+      }).messages[0].content
+
+    const solveCodeDefault = make('solve_code', false)
+    expect(solveCodeDefault).toContain('Solve the code shown')
+    expect(solveCodeDefault).toContain('Keep the same programming language')
+    expect(solveCodeDefault).not.toContain('Do not write full code')
+
+    const solveCodeExplicit = make('solve_code', true, 'Python')
+    expect(solveCodeExplicit).toContain('idiomatic Python code in one fenced block')
+
+    const solveTaskDefault = make('solve_task', false, 'Python')
+    expect(solveTaskDefault).toContain('Solve the task shown')
+    expect(solveTaskDefault).toContain('one fenced block')
+    expect(solveTaskDefault).not.toContain('Do not write full code')
+
+    const solveTaskExplicit = make('solve_task', true, 'TypeScript')
+    expect(solveTaskExplicit).toContain('idiomatic TypeScript code in one fenced block')
+  })
 })
 
 describe('asr helpers', () => {
